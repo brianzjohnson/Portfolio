@@ -1,0 +1,123 @@
+
+/* PROJECT BUTTON */
+
+.project-button {
+    display: block;
+    background-color: #1f2937;
+    color: #ffffff;
+    padding: 24px;
+    margin: 20px 0;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.project-button:hover {
+    background-color: #29384d;
+    border-color: #60a5fa;
+    transform: translateY(-3px);
+    text-decoration: none;
+}
+
+
+/* PROJECT PAGE HEADER */
+
+.project-header {
+    margin-top: 40px;
+    margin-bottom: 30px;
+}
+
+.project-header h1 {
+    font-size: 40px;
+    line-height: 1.2;
+}
+
+.project-skills {
+    color: #60a5fa;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.project-details {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #60a5fa;
+    font-size: 15px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #374151;
+    margin: 30px 0;
+}
+
+
+/* TWO-COLUMN PROJECT LAYOUT */
+
+.project-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.project-description h2 {
+    margin-top: 25px;
+}
+
+.project-description h2:first-child {
+    margin-top: 0;
+}
+
+.project-description li {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+
+/* VIDEO STYLING */
+
+.project-media video {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #374151;
+}
+
+.media-caption {
+    font-size: 13px;
+    color: #94a3b8;
+    text-align: center;
+    font-style: italic;
+}
+
+
+/* MOBILE RESPONSIVE LAYOUT */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .project-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .project-header h1 {
+        font-size: 30px;
+    }
+
+    .project-button {
+        font-size: 17px;
+    }
+}
