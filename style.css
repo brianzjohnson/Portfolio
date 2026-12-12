@@ -1,123 +1,49 @@
 
-/* PROJECT BUTTON */
+/* CLICKABLE PROJECT CARD */
 
 .project-button {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    width: 320px;
+    max-width: 100%;
+    box-sizing: border-box;
     background-color: #1f2937;
     color: #ffffff;
-    padding: 24px;
+    padding: 14px;
     margin: 20px 0;
     border: 1px solid #374151;
-    border-radius: 10px;
-    font-size: 20px;
-    font-weight: bold;
+    border-radius: 20px;
     text-decoration: none;
+    overflow: hidden;
     transition: 0.25s ease;
 }
+
+/* PROJECT IMAGE */
+
+.project-image {
+    width: 100%;
+    height: 290px;
+    object-fit: contain;
+    background-color: #ffffff;
+    border-radius: 14px;
+}
+
+/* PROJECT TITLE */
+
+.project-title {
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.4;
+    text-align: center;
+    padding: 16px 8px 8px;
+}
+
+/* HOVER EFFECT */
 
 .project-button:hover {
     background-color: #29384d;
     border-color: #60a5fa;
-    transform: translateY(-3px);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
     text-decoration: none;
-}
-
-
-/* PROJECT PAGE HEADER */
-
-.project-header {
-    margin-top: 40px;
-    margin-bottom: 30px;
-}
-
-.project-header h1 {
-    font-size: 40px;
-    line-height: 1.2;
-}
-
-.project-skills {
-    color: #60a5fa;
-    font-size: 17px;
-    font-weight: bold;
-}
-
-.project-details {
-    color: #94a3b8;
-    font-size: 15px;
-}
-
-.back-link {
-    display: inline-block;
-    color: #60a5fa;
-    font-size: 15px;
-}
-
-hr {
-    border: none;
-    border-top: 1px solid #374151;
-    margin: 30px 0;
-}
-
-
-/* TWO-COLUMN PROJECT LAYOUT */
-
-.project-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: start;
-}
-
-.project-description h2 {
-    margin-top: 25px;
-}
-
-.project-description h2:first-child {
-    margin-top: 0;
-}
-
-.project-description li {
-    color: #cbd5e1;
-    line-height: 1.7;
-    margin-bottom: 12px;
-}
-
-
-/* VIDEO STYLING */
-
-.project-media video {
-    width: 100%;
-    display: block;
-    border-radius: 12px;
-    border: 1px solid #374151;
-}
-
-.media-caption {
-    font-size: 13px;
-    color: #94a3b8;
-    text-align: center;
-    font-style: italic;
-}
-
-
-/* MOBILE RESPONSIVE LAYOUT */
-
-@media (max-width: 768px) {
-
-    body {
-        padding: 20px;
-    }
-
-    .project-layout {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .project-header h1 {
-        font-size: 30px;
-    }
-
-    .project-button {
-        font-size: 17px;
-    }
 }
