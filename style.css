@@ -1,5 +1,9 @@
 /* GENERAL PAGE STYLING */
 
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
     margin: 0;
@@ -7,6 +11,11 @@ body {
     background-color: #f5f6f8;
     color: #1f2937;
 }
+
+
+/* =========================================
+   PORTFOLIO HOMEPAGE
+   ========================================= */
 
 /* PORTFOLIO HEADER */
 
@@ -41,7 +50,6 @@ body {
     display: flex;
     flex-direction: column;
     width: 100%;
-    box-sizing: border-box;
     background-color: #1f2937;
     color: #ffffff;
     padding: 14px;
@@ -82,4 +90,153 @@ body {
     transform: translateY(-5px);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
     text-decoration: none;
+}
+
+
+/* =========================================
+   INDIVIDUAL PROJECT PAGES
+   ========================================= */
+
+/* BACK TO PORTFOLIO */
+
+.back-link {
+    display: block;
+    max-width: 1400px;
+    margin: 0 auto 25px;
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* PROJECT HEADER */
+
+.project-header {
+    max-width: 1400px;
+    margin: 0 auto 25px;
+}
+
+.project-header h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.project-skills {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2563eb;
+    line-height: 1.6;
+}
+
+.project-details {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* HORIZONTAL DIVIDER */
+
+hr {
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    max-width: 1400px;
+    margin: 20px auto;
+}
+
+/* TWO-COLUMN PROJECT LAYOUT */
+
+.project-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 50px;
+    align-items: start;
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+/* LEFT COLUMN: PROJECT DESCRIPTION */
+
+.project-description {
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.project-description h2 {
+    font-size: 23px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.project-description h2:first-child {
+    margin-top: 0;
+}
+
+.project-description p {
+    margin-bottom: 20px;
+}
+
+.project-description ul {
+    padding-left: 22px;
+}
+
+.project-description li {
+    margin-bottom: 10px;
+}
+
+/* RIGHT COLUMN: PROJECT MEDIA */
+
+.project-media {
+    min-width: 0;
+}
+
+.project-media video,
+.project-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: #ffffff;
+    border-radius: 15px;
+}
+
+/* MEDIA CAPTION */
+
+.media-caption {
+    font-size: 14px;
+    color: #64748b;
+    text-align: center;
+    line-height: 1.5;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .project-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .project-header h1 {
+        font-size: 26px;
+    }
+
+    .portfolio-header h1 {
+        font-size: 28px;
+    }
+
+    .project-grid {
+        gap: 20px;
+    }
 }
