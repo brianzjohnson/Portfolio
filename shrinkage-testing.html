@@ -108,5 +108,51 @@
 
     </div>
 
+
+    <!-- FULL-WIDTH PROJECT GALLERY -->
+
+<section class="project-gallery">
+
+    <h2>Project Gallery</h2>
+
+    <div class="gallery-container">
+
+        <button class="gallery-prev"
+                onclick="moveGallery(-1)"
+                aria-label="Previous photo">
+            &#10094;
+        </button>
+
+        <div class="gallery-photos">
+
+            <img id="gallery-img-1" 
+                 src="shrinkage-photo-1.jpg" alt="Project photo 1">
+
+            <img id="gallery-img-2" 
+                 src="shrinkage-photo-2.jpg" alt="Project photo 2">
+
+            <img id="gallery-img-3" 
+                 src="shrinkage-photo-3.jpg" alt="Project photo 3">
+
+        </div>
+
+        <button class="gallery-next"
+                onclick="moveGallery(1)"
+                aria-label="Next photo">
+            &#10095;
+        </button>
+
+    </div>
+
+    <div class="gallery-dots">
+        <button class="gallery-dot active" onclick="showGallery(0)" aria-label="Photo 1"></button>
+        <button class="gallery-dot" onclick="showGallery(1)" aria-label="Photo 2"></button>
+        <button class="gallery-dot" onclick="showGallery(2)" aria-label="Photo 3"></button>
+        <button class="gallery-dot" onclick="showGallery(3)" aria-label="Photo 4"></button>
+        <button class="gallery-dot" onclick="showGallery(4)" aria-label="Photo 5"></button>
+    </div>
+
+</section>
+    
 </body>
 </html>
