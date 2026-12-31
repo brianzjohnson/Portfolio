@@ -142,7 +142,10 @@ body {
     overflow: hidden;
     transition: 0.25s ease;
 }
-
+.zoom-image {
+    object-fit: cover;
+    object-position: center;
+}
 
 /* PROJECT IMAGE */
 
