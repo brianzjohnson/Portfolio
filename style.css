@@ -520,4 +520,184 @@ hr {
         font-size: 16px;
     }
 
+   /* PROJECT VIDEO TIMELINE */
+
+.video-timeline {
+    margin: 60px auto;
+    width: 100%;
+    text-align: center;
+}
+
+.video-timeline h2 {
+    margin-bottom: 25px;
+}
+
+
+/* TIMELINE CONTAINER */
+
+.timeline-container {
+    position: relative;
+    width: 100%;
+    padding: 0 45px;
+    box-sizing: border-box;
+}
+
+.timeline-videos {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+
+/* VIDEO ITEMS */
+
+.timeline-video {
+    display: none;
+    margin: 0;
+    min-width: 0;
+    transition: opacity 0.35s ease,
+                transform 0.35s ease;
+}
+
+.timeline-video video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background-color: black;
+    border-radius: 8px;
+}
+
+
+/* LEFT VIDEO */
+
+.timeline-left {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    opacity: 0.3;
+    transform: scale(0.9);
+    pointer-events: none;
+}
+
+
+/* CENTER VIDEO */
+
+.timeline-center {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* RIGHT VIDEO */
+
+.timeline-right {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    opacity: 0.3;
+    transform: scale(0.9);
+    pointer-events: none;
+}
+
+
+/* VIDEO DESCRIPTION */
+
+.timeline-video figcaption {
+    display: none;
+}
+
+.timeline-description {
+    max-width: 700px;
+    min-height: 50px;
+    margin: 20px auto 10px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #555;
+    text-align: center;
+}
+
+
+/* NAVIGATION ARROWS */
+
+.timeline-prev,
+.timeline-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    cursor: pointer;
+    color: #333;
+    padding: 8px;
+    z-index: 2;
+}
+
+.timeline-prev {
+    left: 0;
+}
+
+.timeline-next {
+    right: 0;
+}
+
+.timeline-prev:hover,
+.timeline-next:hover {
+    color: #888;
+}
+
+
+/* NAVIGATION DOTS */
+
+.timeline-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.timeline-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #ccc;
+    cursor: pointer;
+}
+
+.timeline-dot.active {
+    background: #333;
+}
+
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 700px) {
+
+    .timeline-videos {
+        grid-template-columns: 1fr 5fr 1fr;
+        gap: 8px;
+    }
+
+    .timeline-container {
+        padding: 0 25px;
+    }
+
+    .timeline-prev,
+    .timeline-next {
+        font-size: 20px;
+    }
+
+    .timeline-description {
+        font-size: 14px;
+        padding: 0 15px;
+    }
+
+}
 }
