@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Music Visualizer | Brian Johnson</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <a href="index.html" class="back-link">
+        ← Back to Portfolio
+    </a>
+
+    <header class="project-header">
+
+        <h1>Microcontroller Based Music Visualization System | Brian Johnson</h1>
+
+        <p class="project-skills">
+            Mechanical Design · Hardware Development · Instrumentation
+        </p>
+
+        <p class="project-details">
+            Oregon State University | Embedded Systems & Signal Processing | September 2026 – Present
+        </p>
+
+    </header>
+
+    <hr>
+
+    <div class="project-layout">
+
+        <!-- LEFT SIDE: PROJECT DESCRIPTION -->
+
+        <div class="project-description">
+
+            <h2>Project Overview</h2>
+
+            <p>
+              - Designed and developed a real-time music visualization system integrating hardware electronics and embedded software.
+              - Implemented frequency-band analysis using an MSGEQ7 spectrum analyzer to extract audio amplitude across seven frequency bands.
+              - Programmed an Arduino in Python to process analog signals and translate frequency data into dynamic visual outputs.
+              - Integrated signal conditioning, analog-to-digital conversion, and real-time data processing.
+            </p>
+
+            <h2>Engineering Challenge</h2>
+
+            <p>
+                The existing testing process required precise sensor
+                positioning within cylindrical concrete molds.
+                Inconsistent sensor alignment and movement during
+                specimen preparation introduced potential sources of
+                measurement variability, creating a need for a
+                standardized mechanical positioning system.
+            </p>
+
+            <h2>Design and Development</h2>
+
+            <ul>
+
+                <li>
+                    Designed custom mechanical fixtures using 3D CAD modeling.
+                </li>
+
+                <li>
+                    Integrated embedded strain instrumentation with
+                    existing concrete cylinder molds.
+                </li>
+
+                <li>
+                    Developed a positioning mechanism to maintain
+                    consistent sensor alignment during specimen preparation.
+                </li>
+
+                <li>
+                    Fabricated and iterated fixture designs using
+                    additive manufacturing.
+                </li>
+
+                <li>
+                    Developed standardized experimental preparation
+                    and testing procedures.
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- RIGHT SIDE: VIDEO -->
+
+        <div class="project-media">
+
+            <video autoplay loop muted playsinline controls>
+                <source src="shrinkage-mold.mp4" type="video/mp4">
+                Your browser does not support video playback.
+            </video>
+
+            <p class="media-caption">
+                CAD animation of the custom instrumented
+                concrete cylinder mold assembly.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROJECT VIDEO TIMELINE -->
+
+<section class="video-timeline">
+
+    <h2>Project Timeline</h2>
+
+    <div class="timeline-container">
+
+        <!-- PREVIOUS BUTTON -->
+
+        <button class="timeline-prev"
+                onclick="moveTimeline(-1)"
+                aria-label="Previous video">
+            &#10094;
+        </button>
+
+        <!-- VIDEOS -->
+
+        <div class="timeline-videos">
+
+            <figure class="timeline-video">
+
+                <video muted loop playsinline preload="metadata">
+                    <source src="visualizer1.mp4" type="video/mp4">
+                </video>
+
+                <figcaption>
+                    Initial prototype demonstrating real-time audio
+                    frequency analysis and LED response.
+                </figcaption>
+
+            </figure>
+
+            <figure class="timeline-video">
+
+                <video muted loop playsinline preload="metadata">
+                    <source src="visualizer2.mp4" type="video/mp4">
+                </video>
+
+                <figcaption>
+                    Development of the hardware and embedded software
+                    used to translate frequency data into visual outputs.
+                </figcaption>
+
+            </figure>
+
+            <figure class="timeline-video">
+
+                <video muted loop playsinline preload="metadata">
+                    <source src="visualizer3.mp4" type="video/mp4">
+                </video>
+
+                <figcaption>
+                    Final demonstration of the music visualization
+                    system responding dynamically to an audio signal.
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+        <!-- NEXT BUTTON -->
+
+        <button class="timeline-next"
+                onclick="moveTimeline(1)"
+                aria-label="Next video">
+            &#10095;
+        </button>
+
+    </div>
+
+    <!-- ACTIVE VIDEO DESCRIPTION -->
+
+    <p class="timeline-description" id="timeline-description"></p>
+
+    <!-- NAVIGATION DOTS -->
+
+    <div class="timeline-dots" id="timeline-dots"></div>
+
+</section>
+
+
+<!-- VIDEO TIMELINE JAVASCRIPT -->
+
+<script>
+
+    const timelineVideos = Array.from(
+        document.querySelectorAll(".timeline-video")
+    );
+
+    const timelineDescription = document.getElementById(
+        "timeline-description"
+    );
+
+    const timelineDots = document.getElementById(
+        "timeline-dots"
+    );
+
+    let timelineIndex = 0;
+
+    // Create navigation dots automatically
+
+    timelineVideos.forEach((item, index) => {
+
+        const dot = document.createElement("button");
+
+        dot.className = "timeline-dot";
+
+        dot.setAttribute("aria-label", `Video ${index + 1}`);
+
+        dot.addEventListener("click", () => {
+            showTimeline(index);
+        });
+
+        timelineDots.appendChild(dot);
+
+    });
+
+
+    function showTimeline(index) {
+
+        const total = timelineVideos.length;
+
+        // Preserve the current audio preference
+
+        const previousVideo =
+            timelineVideos[timelineIndex].querySelector("video");
+
+        const audioMuted = previousVideo.muted;
+
+        // Wrap around the timeline
+
+        timelineIndex = ((index % total) + total) % total;
+
+        const leftIndex = (timelineIndex - 1 + total) % total;
+        const rightIndex = (timelineIndex + 1) % total;
+
+
+        timelineVideos.forEach((item, i) => {
+
+            const video = item.querySelector("video");
+
+            // Stop all videos
+
+            video.pause();
+            video.muted = true;
+            video.controls = false;
+
+            item.classList.remove(
+                "timeline-left",
+                "timeline-center",
+                "timeline-right"
+            );
+
+
+            if (i === timelineIndex) {
+
+                item.classList.add("timeline-center");
+
+                video.controls = true;
+                video.muted = audioMuted;
+                video.currentTime = 0;
+
+                video.play().catch(() => {
+                    // User can manually start playback
+                });
+
+                timelineDescription.textContent =
+                    item.querySelector("figcaption").textContent.trim();
+
+            }
+
+            else if (i === leftIndex) {
+
+                item.classList.add("timeline-left");
+
+            }
+
+            else if (i === rightIndex) {
+
+                item.classList.add("timeline-right");
+
+            }
+
+        });
+
+
+        document.querySelectorAll(".timeline-dot")
+            .forEach((dot, i) => {
+
+                dot.classList.toggle(
+                    "active",
+                    i === timelineIndex
+                );
+
+            });
+
+    }
+
+
+    function moveTimeline(direction) {
+
+        showTimeline(timelineIndex + direction);
+
+    }
+
+
+    // Display and play the first video
+
+    showTimeline(0);
+
+</script>
+</body>
+</html>
