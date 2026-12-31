@@ -130,39 +130,43 @@
 
             <figure class="timeline-video">
 
-                <video muted loop playsinline preload="metadata">
-                    <source src="visualizer1.mp4" type="video/mp4">
+               <video loop playsinline preload="metadata">
+                    <source src="visualizer2.MP4" type="video/mp4">
                 </video>
 
                 <figcaption>
                     Initial prototype demonstrating real-time audio
-                    frequency analysis and LED response.
+                    frequency analysis of MSGEQ7 bands and LED response.
                 </figcaption>
 
             </figure>
 
             <figure class="timeline-video">
 
-                <video muted loop playsinline preload="metadata">
-                    <source src="visualizer2.mp4" type="video/mp4">
+                <video loop playsinline preload="metadata">
+                    <source src="visualizer1.MP4" type="video/mp4">
                 </video>
 
                 <figcaption>
-                    Development of the hardware and embedded software
-                    used to translate frequency data into visual outputs.
+                    Developed and turned sampling intervals, amplitude thresholds, and LED brightness 
+                    response to best accurately represent audio content. Timing parameters were adjusted 
+                    to allow the LED to respond/reset in between consecutive beats to prevent longer 
+                    illumination and to maintain visual synchronization.
                 </figcaption>
 
             </figure>
 
             <figure class="timeline-video">
 
-                <video muted loop playsinline preload="metadata">
-                    <source src="visualizer3.mp4" type="video/mp4">
+                <video loop playsinline preload="metadata">
+                    <source src="visualizer3.MP4" type="video/mp4">
                 </video>
 
                 <figcaption>
-                    Final demonstration of the music visualization
-                    system responding dynamically to an audio signal.
+                    Focused on low-frequency bass detection to improve beat synchronization and establish
+                    a consistent timing reference throughout the song. This lays the foundation for 
+                    integrating additional beat-synchronized visual effects, including mechanical motion, 
+                    laser effects, and dynamic lighting systems.
                 </figcaption>
 
             </figure>
