@@ -16,22 +16,103 @@ body {
 
 
 /* =========================================
-   PORTFOLIO HOMEPAGE
+   PORTFOLIO HOMEPAGE HEADER
    ========================================= */
 
 .portfolio-header {
-    text-align: center;
-    margin-bottom: 35px;
+    max-width: 1000px;
+    margin: 30px auto;
+    text-align: left;
 }
 
-.portfolio-header h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
+
+/* HEADER LAYOUT */
+
+.portfolio-intro {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
 }
 
-.portfolio-header p {
+
+/* PERSONAL INFORMATION */
+
+.portfolio-information {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* ENGINEERING PORTFOLIO LABEL */
+
+.portfolio-information .portfolio-label {
+    font-size: 16px;
+    font-weight: 500;
     color: #64748b;
+    margin: 0 0 10px;
 }
+
+
+/* NAME */
+
+.portfolio-information h1 {
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: #1f2937;
+    margin: 0 0 12px;
+}
+
+
+/* DEGREE */
+
+.portfolio-information h2 {
+    font-size: 23px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+
+/* UNIVERSITY */
+
+.portfolio-information .university {
+    font-size: 18px;
+    color: #64748b;
+    margin: 0 0 15px;
+}
+
+
+/* GPA AND GRADUATION DATE */
+
+.portfolio-information .academic-details {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2563eb;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* PROFESSIONAL HEADSHOT */
+
+.portfolio-header img.portfolio-headshot {
+    display: block;
+    width: 150px;
+    max-width: 150px;
+    height: 180px;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================
+   PORTFOLIO PROJECT CARDS
+   ========================================= */
 
 
 /* PROJECT GRID */
@@ -42,7 +123,7 @@ body {
     justify-content: center;
     gap: 24px;
     max-width: 1200px;
-    margin: 0 auto;
+    margin: 35px auto;
 }
 
 
@@ -354,6 +435,51 @@ hr {
         padding: 20px;
     }
 
+
+    /* MOBILE PORTFOLIO HEADER */
+
+    .portfolio-header {
+        margin: 20px auto;
+    }
+
+    .portfolio-intro {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .portfolio-information h1 {
+        font-size: 38px;
+    }
+
+    .portfolio-information h2 {
+        font-size: 22px;
+    }
+
+    .portfolio-information .university {
+        font-size: 16px;
+    }
+
+    .portfolio-information .academic-details {
+        font-size: 15px;
+    }
+
+    .portfolio-header img.portfolio-headshot {
+        width: 120px;
+        max-width: 120px;
+        height: 145px;
+    }
+
+
+    /* MOBILE PROJECT CARDS */
+
+    .project-grid {
+        gap: 20px;
+    }
+
+
+    /* MOBILE PROJECT PAGE */
+
     .project-layout {
         grid-template-columns: 1fr;
         gap: 25px;
@@ -363,13 +489,8 @@ hr {
         font-size: 26px;
     }
 
-    .portfolio-header h1 {
-        font-size: 28px;
-    }
 
-    .project-grid {
-        gap: 20px;
-    }
+    /* MOBILE PHOTO GALLERY */
 
     .gallery-container {
         gap: 8px;
@@ -393,218 +514,5 @@ hr {
         padding: 10px 8px;
         font-size: 16px;
     }
-
-   /* =========================================
-   PERSONAL PORTFOLIO HEADER
-   ========================================= */
-
-.portfolio-header {
-    max-width: 1100px;
-    margin: 35px auto;
-    text-align: left;
-}
-
-
-/* HEADER LAYOUT */
-
-.portfolio-intro {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 50px;
-}
-
-
-/* PERSONAL INFORMATION */
-
-.portfolio-information {
-    flex: 1;
-    min-width: 0;
-}
-
-.portfolio-information .portfolio-label {
-    font-size: 17px;
-    font-weight: 500;
-    color: #64748b;
-    margin: 0 0 12px;
-}
-
-
-/* NAME */
-
-.portfolio-information h1 {
-    font-size: 56px;
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    color: #1f2937;
-    margin: 0 0 15px;
-}
-
-
-/* DEGREE */
-
-.portfolio-information h2 {
-    font-size: 25px;
-    font-weight: 600;
-    margin: 0 0 8px;
-}
-
-
-/* UNIVERSITY */
-
-.portfolio-information .university {
-    font-size: 19px;
-    color: #64748b;
-    margin: 0 0 18px;
-}
-
-
-/* GPA AND GRADUATION DATE */
-
-.portfolio-information .academic-details {
-    font-size: 16px;
-    font-weight: bold;
-    color: #2563eb;
-    line-height: 1.6;
-    margin: 0;
-}
-
-
-/* PROFESSIONAL HEADSHOT */
-
-.portfolio-headshot {
-    display: block;
-    width: 230px;
-    height: 270px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-}
-
-
-/* =========================================
-   PERSONAL PORTFOLIO HEADER
-   ========================================= */
-
-.portfolio-header {
-    max-width: 1100px;
-    margin: 35px auto;
-    text-align: left;
-}
-
-
-/* HEADER LAYOUT */
-
-.portfolio-intro {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 50px;
-}
-
-
-/* PERSONAL INFORMATION */
-
-.portfolio-information {
-    flex: 1;
-    min-width: 0;
-}
-
-.portfolio-information .portfolio-label {
-    font-size: 17px;
-    font-weight: 500;
-    color: #64748b;
-    margin: 0 0 12px;
-}
-
-
-/* NAME */
-
-.portfolio-information h1 {
-    font-size: 56px;
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    color: #1f2937;
-    margin: 0 0 15px;
-}
-
-
-/* DEGREE */
-
-.portfolio-information h2 {
-    font-size: 25px;
-    font-weight: 600;
-    margin: 0 0 8px;
-}
-
-
-/* UNIVERSITY */
-
-.portfolio-information .university {
-    font-size: 19px;
-    color: #64748b;
-    margin: 0 0 18px;
-}
-
-
-/* GPA AND GRADUATION DATE */
-
-.portfolio-information .academic-details {
-    font-size: 16px;
-    font-weight: bold;
-    color: #2563eb;
-    line-height: 1.6;
-    margin: 0;
-}
-
-
-/* PROFESSIONAL HEADSHOT */
-
-.portfolio-headshot {
-    display: block;
-    width: 230px;
-    height: 270px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-}
-
-
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 768px) {
-
-    .portfolio-intro {
-        flex-direction: column-reverse;
-        gap: 25px;
-        text-align: center;
-    }
-
-    .portfolio-information h1 {
-        font-size: 42px;
-    }
-
-    .portfolio-information h2 {
-        font-size: 22px;
-    }
-
-    .portfolio-headshot {
-    display: block;
-    width: 150px;
-    height: 180px;
-    flex-shrink: 0;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-}
-
-    .portfolio-information .academic-details {
-        font-size: 15px;
-    }
-
-}
 
 }
