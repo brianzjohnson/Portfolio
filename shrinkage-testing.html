@@ -118,7 +118,7 @@
 
         <div class="gallery-container">
 
-            <!-- PREVIOUS PHOTO BUTTON -->
+            <!-- PREVIOUS BUTTON -->
 
             <button class="gallery-prev"
                     onclick="moveGallery(-1)"
@@ -126,25 +126,52 @@
                 &#10094;
             </button>
 
-            <!-- THREE VISIBLE PHOTOS -->
+            <!-- GALLERY IMAGES AND CAPTIONS -->
 
             <div class="gallery-photos">
 
-                <img id="gallery-img-1"
-                     src="shrinkage-photo-1.jpg"
-                     alt="Project photo 1">
+                <!-- PHOTO 1 -->
 
-                <img id="gallery-img-2"
-                     src="shrinkage-photo-2.jpg"
-                     alt="Project photo 2">
+                <figure class="gallery-photo">
 
-                <img id="gallery-img-3"
-                     src="shrinkage-photo-3.jpg"
-                     alt="Project photo 3">
+                    <img src="cement1.png"
+                         alt="Concrete shrinkage project photo 1">
+
+                    <figcaption>
+                        Sensor stabilizer flush with steel cylindrical mold
+                    </figcaption>
+
+                </figure>
+
+                <!-- PHOTO 2 -->
+
+                <figure class="gallery-photo">
+
+                    <img src="cement2.png"
+                         alt="Concrete shrinkage project photo 2">
+
+                    <figcaption>
+                        Write your description of cement2.png here.
+                    </figcaption>
+
+                </figure>
+
+                <!-- PHOTO 3 -->
+
+                <figure class="gallery-photo">
+
+                    <img src="cement3.png"
+                         alt="Concrete shrinkage project photo 3">
+
+                    <figcaption>
+                        Write your description of cement3.png here.
+                    </figcaption>
+
+                </figure>
 
             </div>
 
-            <!-- NEXT PHOTO BUTTON -->
+            <!-- NEXT BUTTON -->
 
             <button class="gallery-next"
                     onclick="moveGallery(1)"
@@ -173,16 +200,6 @@
                     aria-label="Photo 3">
             </button>
 
-            <button class="gallery-dot"
-                    onclick="showGallery(3)"
-                    aria-label="Photo 4">
-            </button>
-
-            <button class="gallery-dot"
-                    onclick="showGallery(4)"
-                    aria-label="Photo 5">
-            </button>
-
         </div>
 
     </section>
@@ -192,13 +209,15 @@
 
     <script>
 
-        const galleryPhotos = [
-            "shrinkage-photo-1.jpg",
-            "shrinkage-photo-2.jpg",
-            "shrinkage-photo-3.jpg",
-            "shrinkage-photo-4.jpg",
-            "shrinkage-photo-5.jpg"
-        ];
+        const gallery = document.querySelector(".project-gallery");
+
+        const galleryContainer = document.querySelector(".gallery-photos");
+
+        const galleryPhotos = Array.from(
+            document.querySelectorAll(".gallery-photo")
+        );
+
+        const galleryDots = document.querySelectorAll(".gallery-dot");
 
         let galleryIndex = 0;
 
@@ -208,31 +227,30 @@
 
             galleryIndex = ((index % total) + total) % total;
 
-            for (let i = 0; i < 3; i++) {
+            for (let i = 0; i < total; i++) {
 
                 const photoIndex = (galleryIndex + i) % total;
 
-                const img = document.getElementById(
-                    `gallery-img-${i + 1}`
+                galleryContainer.appendChild(
+                    galleryPhotos[photoIndex]
                 );
-
-                img.src = galleryPhotos[photoIndex];
-                img.alt = `Project photo ${photoIndex + 1}`;
 
             }
 
-            document.querySelectorAll(".gallery-dot").forEach(
-                (dot, i) => {
-                    dot.classList.toggle(
-                        "active", i === galleryIndex
-                    );
-                }
-            );
+            galleryDots.forEach((dot, i) => {
+
+                dot.classList.toggle(
+                    "active", i === galleryIndex
+                );
+
+            });
 
         }
 
         function moveGallery(direction) {
+
             showGallery(galleryIndex + direction);
+
         }
 
         // Automatically advance every 5 seconds
@@ -241,20 +259,22 @@
             moveGallery(1);
         }, 5000);
 
-        // Pause automatic cycling while interacting with the gallery
-
-        const gallery = document.querySelector(".project-gallery");
+        // Pause automatic cycling while hovering over gallery
 
         gallery.addEventListener("mouseenter", () => {
+
             clearInterval(galleryTimer);
+
         });
 
         gallery.addEventListener("mouseleave", () => {
+
             clearInterval(galleryTimer);
 
             galleryTimer = setInterval(() => {
                 moveGallery(1);
             }, 5000);
+
         });
 
     </script>
