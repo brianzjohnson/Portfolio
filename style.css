@@ -1,6 +1,271 @@
 /* =========================================
-   GALLERY PHOTO CAPTIONS
+   GENERAL PAGE STYLING
    ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 30px;
+    background-color: #f5f6f8;
+    color: #1f2937;
+}
+
+
+/* =========================================
+   PORTFOLIO HOMEPAGE
+   ========================================= */
+
+.portfolio-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.portfolio-header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.portfolio-header p {
+    color: #64748b;
+}
+
+
+/* PROJECT GRID */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 320px));
+    justify-content: center;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* CLICKABLE PROJECT CARD */
+
+.project-button {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background-color: #1f2937;
+    color: #ffffff;
+    padding: 14px;
+    border: 1px solid #374151;
+    border-radius: 20px;
+    text-decoration: none;
+    overflow: hidden;
+    transition: 0.25s ease;
+}
+
+
+/* PROJECT IMAGE */
+
+.project-image {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    background-color: #ffffff;
+    border-radius: 14px;
+}
+
+
+/* PROJECT TITLE */
+
+.project-title {
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.4;
+    text-align: center;
+    padding: 16px 8px 8px;
+    overflow-wrap: break-word;
+}
+
+
+/* HOVER EFFECT */
+
+.project-button:hover {
+    background-color: #29384d;
+    border-color: #60a5fa;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+}
+
+
+/* =========================================
+   INDIVIDUAL PROJECT PAGES
+   ========================================= */
+
+
+/* BACK TO PORTFOLIO */
+
+.back-link {
+    display: block;
+    max-width: 1400px;
+    margin: 0 auto 25px;
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* PROJECT HEADER */
+
+.project-header {
+    max-width: 1400px;
+    margin: 0 auto 25px;
+}
+
+.project-header h1 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.project-skills {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2563eb;
+    line-height: 1.6;
+}
+
+.project-details {
+    font-size: 14px;
+    color: #64748b;
+}
+
+
+/* HORIZONTAL DIVIDER */
+
+hr {
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    max-width: 1400px;
+    margin: 20px auto;
+}
+
+
+/* TWO-COLUMN PROJECT LAYOUT */
+
+.project-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 50px;
+    align-items: start;
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+
+/* LEFT COLUMN: PROJECT DESCRIPTION */
+
+.project-description {
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.project-description h2 {
+    font-size: 23px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.project-description h2:first-child {
+    margin-top: 0;
+}
+
+.project-description p {
+    margin-bottom: 20px;
+}
+
+.project-description ul {
+    padding-left: 22px;
+}
+
+.project-description li {
+    margin-bottom: 10px;
+}
+
+
+/* RIGHT COLUMN: PROJECT MEDIA */
+
+.project-media {
+    min-width: 0;
+}
+
+.project-media video,
+.project-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: #ffffff;
+    border-radius: 15px;
+}
+
+
+/* VIDEO CAPTION */
+
+.media-caption {
+    font-size: 14px;
+    color: #64748b;
+    text-align: center;
+    line-height: 1.5;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   FULL-WIDTH PROJECT GALLERY
+   ========================================= */
+
+.project-gallery {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding-top: 25px;
+    border-top: 1px solid #cbd5e1;
+}
+
+.project-gallery h2 {
+    font-size: 23px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+
+/* GALLERY CONTAINER */
+
+.gallery-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+/* THREE-PHOTO LAYOUT */
+
+.gallery-photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    flex: 1;
+    min-width: 0;
+    align-items: start;
+}
+
+
+/* INDIVIDUAL PHOTO AND CAPTION */
 
 .gallery-photo {
     display: flex;
@@ -8,6 +273,21 @@
     min-width: 0;
     margin: 0;
 }
+
+
+/* PHOTO STYLING */
+
+.gallery-photo img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    background-color: #ffffff;
+    border-radius: 15px;
+}
+
+
+/* PHOTO CAPTION STYLING */
 
 .gallery-photo figcaption {
     font-size: 14px;
@@ -17,13 +297,101 @@
     padding: 12px 10px;
 }
 
-/* MOBILE GALLERY */
+
+/* NAVIGATION ARROWS */
+
+.gallery-prev,
+.gallery-next {
+    flex-shrink: 0;
+    background-color: #1f2937;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 12px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.gallery-prev:hover,
+.gallery-next:hover {
+    background-color: #374151;
+}
+
+
+/* NAVIGATION DOTS */
+
+.gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.gallery-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #cbd5e1;
+    cursor: pointer;
+}
+
+.gallery-dot.active,
+.gallery-dot:hover {
+    background-color: #2563eb;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
 
 @media (max-width: 768px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .project-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .project-header h1 {
+        font-size: 26px;
+    }
+
+    .portfolio-header h1 {
+        font-size: 28px;
+    }
+
+    .project-grid {
+        gap: 20px;
+    }
+
+    .gallery-container {
+        gap: 8px;
+    }
+
+    .gallery-photos {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-photo img {
+        height: 250px;
+    }
 
     .gallery-photo:nth-child(2),
     .gallery-photo:nth-child(3) {
         display: none;
+    }
+
+    .gallery-prev,
+    .gallery-next {
+        padding: 10px 8px;
+        font-size: 16px;
     }
 
 }
