@@ -1,765 +1,421 @@
-/* =========================================
-   GENERAL PAGE STYLING
-   ========================================= */
+<!DOCTYPE html>
+<html lang="en">
+<head>
 
-* {
-    box-sizing: border-box;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 0;
-    padding: 30px;
-    background-color: #f5f6f8;
-    color: #1f2937;
-}
+    <title>Music Visualizer | Brian Johnson</title>
 
+    <link rel="stylesheet" href="style.css">
 
-/* =========================================
-   PORTFOLIO HOMEPAGE HEADER
-   ========================================= */
+</head>
 
-.portfolio-header {
-    max-width: 1000px;
-    margin: 30px auto;
-    text-align: left;
-}
+<body>
 
+    <!-- BACK TO PORTFOLIO -->
 
-/* HEADER LAYOUT */
+    <a href="index.html" class="back-link">
+        ← Back to Portfolio
+    </a>
 
-.portfolio-intro {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-}
 
+    <!-- PROJECT HEADER -->
 
-/* PERSONAL INFORMATION */
+    <header class="project-header">
 
-.portfolio-information {
-    flex: 1;
-    min-width: 0;
-}
+        <h1>Microcontroller-Based Music Visualization System | Brian Johnson</h1>
 
+        <p class="project-skills">
+            Embedded Systems · Signal Processing · C++ · Electronics · Actuator Control
+        </p>
 
-/* ENGINEERING PORTFOLIO LABEL */
+        <p class="project-details">
+            Oregon State University | Embedded Systems & Signal Processing | September 2026 – Present
+        </p>
 
-.portfolio-information .portfolio-label {
-    font-size: 16px;
-    font-weight: 500;
-    color: #64748b;
-    margin: 0 0 10px;
-}
+    </header>
 
+    <hr>
 
-/* NAME */
 
-.portfolio-information h1 {
-    font-size: 52px;
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    color: #1f2937;
-    margin: 0 0 12px;
-}
+    <!-- PROJECT DESCRIPTION -->
 
+    <div class="project-description" style="max-width: 1400px; margin: 30px auto;">
 
-/* DEGREE */
+        <h2>Project Overview</h2>
 
-.portfolio-information h2 {
-    font-size: 23px;
-    font-weight: 600;
-    margin: 0 0 8px;
-}
+        <p>
+            Designed and developed a real-time music visualization
+            system integrating electronic hardware and embedded
+            software. The system processes incoming audio signals
+            and translates individual frequency components into
+            dynamic lighting and mechanical outputs synchronized
+            with music.
+        </p>
 
 
-/* UNIVERSITY */
+        <h2>Engineering Challenge</h2>
 
-.portfolio-information .university {
-    font-size: 18px;
-    color: #64748b;
-    margin: 0 0 15px;
-}
+        <p>
+            Accurately translating continuously changing audio signals
+            into physical visual outputs requires careful tuning of
+            sampling intervals, amplitude thresholds, sensitivity,
+            and response timing. The LEDs must respond and reset
+            quickly enough to distinguish consecutive beats without
+            prolonged illumination obscuring rhythmic changes.
+        </p>
 
 
-/* GPA AND GRADUATION DATE */
+        <h2>Design and Development</h2>
 
-.portfolio-information .academic-details {
-    font-size: 16px;
-    font-weight: bold;
-    color: #2563eb;
-    line-height: 1.6;
-    margin: 0;
-}
+        <ul>
 
+            <li>
+                Implemented frequency-band analysis using an MSGEQ7
+                spectrum analyzer to extract audio amplitudes across
+                seven frequency bands.
+            </li>
 
-/* PROFESSIONAL HEADSHOT */
+            <li>
+                Programmed an Arduino in C++ to acquire and process
+                analog audio data in real time.
+            </li>
 
-.portfolio-header img.portfolio-headshot {
-    display: block;
-    width: 150px;
-    max-width: 150px;
-    height: 180px;
-    flex-shrink: 0;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-}
+            <li>
+                Implemented pulse-width modulation (PWM) to control
+                LED brightness based on frequency-band amplitudes.
+            </li>
 
+            <li>
+                Developed and tuned signal thresholds, sampling
+                intervals, and sensitivity to improve visual
+                synchronization with music.
+            </li>
 
-/* =========================================
-   PORTFOLIO PROJECT CARDS
-   ========================================= */
+            <li>
+                Implemented low-frequency beat detection to establish
+                a timing reference for additional visual and
+                mechanical effects.
+            </li>
 
+            <li>
+                Developed beat-responsive servo control using
+                threshold detection, non-blocking timing, and
+                adjustable motion speeds.
+            </li>
 
-/* PROJECT GRID */
+        </ul>
 
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 320px));
-    justify-content: center;
-    gap: 24px;
-    max-width: 1200px;
-    margin: 35px auto;
-}
-
-
-/* CLICKABLE PROJECT CARD */
-
-.project-button {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    background-color: #1f2937;
-    color: #ffffff;
-    padding: 14px;
-    border: 1px solid #374151;
-    border-radius: 20px;
-    text-decoration: none;
-    overflow: hidden;
-    transition: 0.25s ease;
-}
-
-
-/* DEFAULT PROJECT IMAGE */
+    </div>
 
-.project-image {
-    display: block;
-    width: 100%;
-    height: 250px;
-    object-fit: contain;
-    background-color: #ffffff;
-    border-radius: 14px;
-}
-
-
-/* ZOOMED PROJECT IMAGE */
 
-.project-image.zoom-image {
-    object-fit: cover;
-    object-position: center;
-}
+    <!-- PROJECT VIDEO TIMELINE -->
 
-
-/* PROJECT TITLE */
+    <section class="video-timeline">
 
-.project-title {
-    font-size: 19px;
-    font-weight: bold;
-    line-height: 1.4;
-    text-align: center;
-    padding: 16px 8px 8px;
-    overflow-wrap: break-word;
-}
+        <h2>Project Timeline</h2>
 
-
-/* HOVER EFFECT */
-
-.project-button:hover {
-    background-color: #29384d;
-    border-color: #60a5fa;
-    transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-    text-decoration: none;
-}
-
+        <div class="timeline-container">
 
-/* =========================================
-   INDIVIDUAL PROJECT PAGES
-   ========================================= */
 
+            <!-- PREVIOUS BUTTON -->
 
-/* BACK TO PORTFOLIO */
+            <button class="timeline-prev"
+                    onclick="moveTimeline(-1)"
+                    aria-label="Previous video">
 
-.back-link {
-    display: block;
-    max-width: 1400px;
-    margin: 0 auto 25px;
-    color: #2563eb;
-    font-weight: bold;
-    text-decoration: none;
-}
+                &#10094;
 
-.back-link:hover {
-    text-decoration: underline;
-}
+            </button>
 
 
-/* PROJECT HEADER */
+            <!-- TIMELINE VIDEOS -->
 
-.project-header {
-    max-width: 1400px;
-    margin: 0 auto 25px;
-}
+            <div class="timeline-videos">
 
-.project-header h1 {
-    font-size: 32px;
-    margin-top: 0;
-    margin-bottom: 15px;
-}
 
-.project-skills {
-    font-size: 16px;
-    font-weight: bold;
-    color: #2563eb;
-    line-height: 1.6;
-}
-
-.project-details {
-    font-size: 14px;
-    color: #64748b;
-}
+                <!-- VIDEO 1 -->
 
+                <figure class="timeline-video">
 
-/* HORIZONTAL DIVIDER */
+                    <video loop playsinline preload="metadata">
 
-hr {
-    border: none;
-    border-top: 1px solid #cbd5e1;
-    max-width: 1400px;
-    margin: 20px auto;
-}
+                        <source src="visualizer1.mp4"
+                                type="video/mp4">
 
+                        Your browser does not support video playback.
 
-/* TWO-COLUMN PROJECT LAYOUT */
+                    </video>
 
-.project-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 50px;
-    align-items: start;
-    max-width: 1400px;
-    margin: 30px auto;
-}
+                    <figcaption>
 
+                        Initial prototype demonstrating real-time
+                        audio frequency analysis using the MSGEQ7
+                        spectrum analyzer and physical LED response.
 
-/* LEFT COLUMN: PROJECT DESCRIPTION */
+                    </figcaption>
 
-.project-description {
-    min-width: 0;
-    font-size: 16px;
-    line-height: 1.7;
-}
+                </figure>
 
-.project-description h2 {
-    font-size: 23px;
-    margin-top: 25px;
-    margin-bottom: 10px;
-}
 
-.project-description h2:first-child {
-    margin-top: 0;
-}
+                <!-- VIDEO 2 -->
 
-.project-description p {
-    margin-bottom: 20px;
-}
+                <figure class="timeline-video">
 
-.project-description ul {
-    padding-left: 22px;
-}
+                    <video loop playsinline preload="metadata">
 
-.project-description li {
-    margin-bottom: 10px;
-}
+                        <source src="visualizer2.mp4"
+                                type="video/mp4">
 
+                        Your browser does not support video playback.
 
-/* RIGHT COLUMN: PROJECT MEDIA */
+                    </video>
 
-.project-media {
-    min-width: 0;
-}
+                    <figcaption>
 
-.project-media video,
-.project-media img {
-    display: block;
-    width: 100%;
-    height: auto;
-    background-color: #ffffff;
-    border-radius: 15px;
-}
-
+                        Developed and tuned sampling intervals,
+                        amplitude thresholds, and LED brightness
+                        response. Timing parameters were adjusted
+                        to allow the LEDs to respond and reset
+                        quickly between consecutive beats,
+                        preventing prolonged illumination from
+                        obscuring individual beats.
 
-/* VIDEO CAPTION */
-
-.media-caption {
-    font-size: 14px;
-    color: #64748b;
-    text-align: center;
-    line-height: 1.5;
-    margin-top: 15px;
-}
+                    </figcaption>
 
+                </figure>
 
-/* =========================================
-   FULL-WIDTH PROJECT GALLERY
-   ========================================= */
 
-.project-gallery {
-    max-width: 1400px;
-    margin: 40px auto;
-    padding-top: 25px;
-    border-top: 1px solid #cbd5e1;
-}
-
-.project-gallery h2 {
-    font-size: 23px;
-    margin-top: 0;
-    margin-bottom: 20px;
-}
-
-
-/* GALLERY CONTAINER */
-
-.gallery-container {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-
-/* THREE-PHOTO LAYOUT */
-
-.gallery-photos {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    flex: 1;
-    min-width: 0;
-    align-items: start;
-}
-
-
-/* INDIVIDUAL PHOTO AND CAPTION */
-
-.gallery-photo {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    margin: 0;
-}
-
-
-/* PHOTO STYLING */
-
-.gallery-photo img {
-    display: block;
-    width: 100%;
-    height: 280px;
-    object-fit: contain;
-    background-color: #ffffff;
-    border-radius: 15px;
-}
-
-
-/* PHOTO CAPTION STYLING */
-
-.gallery-photo figcaption {
-    font-size: 14px;
-    color: #64748b;
-    line-height: 1.6;
-    text-align: center;
-    padding: 12px 10px;
-}
-
-
-/* NAVIGATION ARROWS */
-
-.gallery-prev,
-.gallery-next {
-    flex-shrink: 0;
-    background-color: #1f2937;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 15px 12px;
-    font-size: 20px;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.gallery-prev:hover,
-.gallery-next:hover {
-    background-color: #374151;
-}
-
-
-/* NAVIGATION DOTS */
-
-.gallery-dots {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.gallery-dot {
-    width: 10px;
-    height: 10px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background-color: #cbd5e1;
-    cursor: pointer;
-}
-
-.gallery-dot.active,
-.gallery-dot:hover {
-    background-color: #2563eb;
-}
-
-
-/* =========================================
-   PROJECT VIDEO TIMELINE
-   ========================================= */
-
-.video-timeline {
-    width: 100%;
-    max-width: 1400px;
-    margin: 50px auto;
-    padding: 0 20px;
-    text-align: center;
-}
-
-.video-timeline h2 {
-    font-size: 26px;
-    margin: 0 0 30px;
-}
+                <!-- VIDEO 3 -->
 
+                <figure class="timeline-video">
 
-/* TIMELINE CONTAINER */
+                    <video loop playsinline preload="metadata">
 
-.timeline-container {
-    position: relative;
-    width: 100%;
-    max-width: 1300px;
-    margin: 0 auto;
-    padding: 0 45px;
-}
-
-
-/* THREE-VIDEO HORIZONTAL LAYOUT */
-
-.timeline-videos {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr);
-    align-items: center;
-    justify-items: center;
-    gap: 25px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
+                        <source src="visualizer3.mp4"
+                                type="video/mp4">
 
-/* INDIVIDUAL VIDEO ITEMS */
-
-.timeline-video {
-    display: none;
-    margin: 0;
-    width: 100%;
-    min-width: 0;
-}
-
-.timeline-video video {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    object-position: center;
-    margin: 0 auto;
-    background-color: #000;
-    border-radius: 8px;
-}
+                        Your browser does not support video playback.
 
-
-/* LEFT VIDEO */
-
-.timeline-left {
-    display: block;
-    grid-column: 1;
-    grid-row: 1;
-    opacity: 0.3;
-    pointer-events: none;
-}
+                    </video>
 
-.timeline-left video {
-    max-width: 300px;
-}
+                    <figcaption>
 
+                        Focused on low-frequency bass detection to
+                        improve beat synchronization and establish
+                        a timing reference throughout the song.
+                        This lays the foundation for incorporating
+                        additional beat-synchronized visual effects,
+                        including mechanical motion, laser effects,
+                        and dynamic lighting systems.
 
-/* CENTER VIDEO */
-
-.timeline-center {
-    display: block;
-    grid-column: 2;
-    grid-row: 1;
-    opacity: 1;
-}
-
-.timeline-center video {
-    max-width: 600px;
-}
-
-
-/* RIGHT VIDEO */
-
-.timeline-right {
-    display: block;
-    grid-column: 3;
-    grid-row: 1;
-    opacity: 0.3;
-    pointer-events: none;
-}
-
-.timeline-right video {
-    max-width: 300px;
-}
-
-
-/* VIDEO DESCRIPTION */
-
-/* Hide captions attached to individual videos */
-
-.timeline-video figcaption {
-    display: none;
-}
+                    </figcaption>
 
+                </figure>
 
-/* Display only the active video's description */
 
-.timeline-description {
-    max-width: 750px;
-    min-height: 50px;
-    margin: 25px auto 10px;
-    font-size: 15px;
-    line-height: 1.6;
-    color: #444;
-    text-align: center;
-}
+            </div>
 
 
-/* TIMELINE NAVIGATION ARROWS */
-
-.timeline-prev,
-.timeline-next {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
+            <!-- NEXT BUTTON -->
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+            <button class="timeline-next"
+                    onclick="moveTimeline(1)"
+                    aria-label="Next video">
 
-    width: 40px;
-    height: 40px;
-    padding: 0;
-
-    border: none;
-    border-radius: 50%;
-    background: transparent;
+                &#10095;
 
-    color: #333;
-    font-size: 28px;
-    cursor: pointer;
-    z-index: 5;
+            </button>
 
-    transition: background-color 0.2s ease;
-}
 
-.timeline-prev {
-    left: 0;
-}
+        </div>
 
-.timeline-next {
-    right: 0;
-}
 
-.timeline-prev:hover,
-.timeline-next:hover {
-    background-color: #e0e0e0;
-}
+        <!-- ACTIVE VIDEO DESCRIPTION -->
 
+        <p class="timeline-description"
+           id="timeline-description">
+        </p>
 
-/* TIMELINE NAVIGATION DOTS */
 
-.timeline-dots {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin-top: 15px;
-}
+        <!-- NAVIGATION DOTS -->
 
-.timeline-dot {
-    width: 9px;
-    height: 9px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background: #ccc;
-    cursor: pointer;
-}
+        <div class="timeline-dots"
+             id="timeline-dots">
+        </div>
 
-.timeline-dot.active {
-    background: #333;
-}
 
-.timeline-dot:hover {
-    background: #888;
-}
+    </section>
 
 
-/* =========================================
-   MOBILE RESPONSIVENESS
-   ========================================= */
+    <!-- VIDEO TIMELINE JAVASCRIPT -->
 
-@media (max-width: 768px) {
+    <script>
 
-    body {
-        padding: 20px;
-    }
+        const timelineVideos = Array.from(
+            document.querySelectorAll(".timeline-video")
+        );
 
+        const timelineDescription = document.getElementById(
+            "timeline-description"
+        );
 
-    /* MOBILE PORTFOLIO HEADER */
+        const timelineDots = document.getElementById(
+            "timeline-dots"
+        );
 
-    .portfolio-header {
-        margin: 20px auto;
-    }
+        let timelineIndex = 0;
 
-    .portfolio-intro {
-        flex-direction: column-reverse;
-        text-align: center;
-        gap: 20px;
-    }
 
-    .portfolio-information h1 {
-        font-size: 38px;
-    }
+        // CREATE NAVIGATION DOTS
 
-    .portfolio-information h2 {
-        font-size: 22px;
-    }
+        timelineVideos.forEach((item, index) => {
 
-    .portfolio-information .university {
-        font-size: 16px;
-    }
+            const dot = document.createElement("button");
 
-    .portfolio-information .academic-details {
-        font-size: 15px;
-    }
+            dot.className = "timeline-dot";
 
-    .portfolio-header img.portfolio-headshot {
-        width: 120px;
-        max-width: 120px;
-        height: 145px;
-    }
+            dot.setAttribute(
+                "aria-label",
+                `Video ${index + 1}`
+            );
 
+            dot.addEventListener("click", () => {
 
-    /* MOBILE PROJECT CARDS */
+                showTimeline(index);
 
-    .project-grid {
-        gap: 20px;
-    }
+            });
 
+            timelineDots.appendChild(dot);
 
-    /* MOBILE PROJECT PAGE */
+        });
 
-    .project-layout {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
 
-    .project-header h1 {
-        font-size: 26px;
-    }
+        // UPDATE TIMELINE
 
+        function showTimeline(index) {
 
-    /* MOBILE PHOTO GALLERY */
+            const total = timelineVideos.length;
 
-    .gallery-container {
-        gap: 8px;
-    }
+            // Wrap around the timeline
 
-    .gallery-photos {
-        grid-template-columns: 1fr;
-    }
+            timelineIndex = ((index % total) + total) % total;
 
-    .gallery-photo img {
-        height: 250px;
-    }
+            const leftIndex =
+                (timelineIndex - 1 + total) % total;
 
-    .gallery-photo:nth-child(2),
-    .gallery-photo:nth-child(3) {
-        display: none;
-    }
+            const rightIndex =
+                (timelineIndex + 1) % total;
 
-    .gallery-prev,
-    .gallery-next {
-        padding: 10px 8px;
-        font-size: 16px;
-    }
 
-}
+            // PAUSE ALL VIDEOS
 
+            timelineVideos.forEach((item) => {
 
-/* =========================================
-   MOBILE VIDEO TIMELINE
-   ========================================= */
+                const video = item.querySelector("video");
 
-@media (max-width: 700px) {
+                video.pause();
+                video.muted = true;
+                video.controls = false;
 
-    .video-timeline {
-        padding: 0;
-        margin: 30px auto;
-    }
+                item.classList.remove(
+                    "timeline-left",
+                    "timeline-center",
+                    "timeline-right"
+                );
 
-    .video-timeline h2 {
-        font-size: 22px;
-    }
+            });
 
-    .timeline-container {
-        padding: 0 25px;
-    }
 
-    .timeline-videos {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
-        gap: 8px;
-    }
+            // ASSIGN VIDEO POSITIONS
 
-    .timeline-prev,
-    .timeline-next {
-        width: 25px;
-        height: 25px;
-        font-size: 20px;
-    }
+            timelineVideos.forEach((item, i) => {
 
-    .timeline-description {
-        font-size: 14px;
-        padding: 0 10px;
-    }
+                if (i === timelineIndex) {
 
-}
+                    item.classList.add("timeline-center");
+
+                }
+
+                else if (i === leftIndex) {
+
+                    item.classList.add("timeline-left");
+
+                }
+
+                else if (i === rightIndex) {
+
+                    item.classList.add("timeline-right");
+
+                }
+
+            });
+
+
+            // PLAY CENTER VIDEO WITH AUDIO
+
+            const activeItem =
+                timelineVideos[timelineIndex];
+
+            const activeVideo =
+                activeItem.querySelector("video");
+
+            activeVideo.controls = true;
+
+            activeVideo.muted = false;
+
+            if (activeVideo.readyState > 0) {
+
+                activeVideo.currentTime = 0;
+
+            }
+
+            activeVideo.play().catch(() => {
+
+                // Browsers may require the visitor to
+                // manually start the first video.
+
+            });
+
+
+            // UPDATE DESCRIPTION
+
+            timelineDescription.textContent =
+                activeItem.querySelector("figcaption")
+                .textContent.trim();
+
+
+            // UPDATE NAVIGATION DOTS
+
+            document.querySelectorAll(".timeline-dot")
+                .forEach((dot, i) => {
+
+                    dot.classList.toggle(
+                        "active",
+                        i === timelineIndex
+                    );
+
+                });
+
+        }
+
+
+        // MOVE LEFT OR RIGHT
+
+        function moveTimeline(direction) {
+
+            showTimeline(timelineIndex + direction);
+
+        }
+
+
+        // INITIALIZE TIMELINE
+
+        showTimeline(0);
+
+
+    </script>
+
+</body>
+</html>
